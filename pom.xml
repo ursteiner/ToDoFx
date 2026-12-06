@@ -45,6 +45,32 @@
         <javaVersion>25</javaVersion>
     </properties>
 
+    <profiles>
+        <profile>
+            <id>linux</id>
+            <activation>
+                <os>
+                    <family>unix</family>
+                </os>
+            </activation>
+            <properties>
+                <jpackage.icon>src/main/resources/com/github/ursteiner/todofx/appIcon.png</jpackage.icon>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>windows</id>
+            <activation>
+                <os>
+                    <family>windows</family>
+                </os>
+            </activation>
+            <properties>
+                <jpackage.icon>src/main/resources/appIcon.ico</jpackage.icon>
+            </properties>
+        </profile>
+    </profiles>
+
     <dependencies>
         <dependency>
             <groupId>org.openjfx</groupId>
@@ -315,8 +341,8 @@
                     <name>ToDoFx</name>
                     <mainJar>ToDoFx-${project.version}-shaded.jar</mainJar>
                     <type>APP_IMAGE</type>
+                    <icon>${jpackage.icon}</icon>
                     <!-- Optional: -->
-                    <icon>src/main/resources/appIcon.ico</icon>
                     <!-- <vendor>Your Company</vendor> -->
                     <!-- <appVersion>${project.version}</appVersion> -->
                     <!-- <win-menu>true</win-menu> -->
