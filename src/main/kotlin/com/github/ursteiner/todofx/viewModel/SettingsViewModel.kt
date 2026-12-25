@@ -21,6 +21,9 @@ class SettingsViewModel(
         loadSettings()
     }
 
+    fun getLanguageCode(): String =
+        getSetting(AppSettings.LANGUAGE) ?: System.getProperty("user.language")
+
     fun getSetting(setting: AppSettings): String?{
         return settings.firstOrNull { it.name == setting.key }?.value
     }

@@ -22,10 +22,8 @@ class LanguageServiceImpl : LanguageService {
 
         fun getInstance(language: String) =
             instance ?: synchronized(this) {
-                instance ?: when (language) {
-                    AvailableLanguages.GERMAN.abbreviation -> LanguageServiceImpl(AvailableLanguages.GERMAN)
-                    else -> LanguageServiceImpl(AvailableLanguages.ENGLISH)
-                }.also { instance = it }
+                instance ?: LanguageServiceImpl(AvailableLanguages.fromAbbreviation(language))
+                    .also { instance = it }
             }
     }
 

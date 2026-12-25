@@ -1,5 +1,6 @@
 package com.github.ursteiner.todofx.service.integration
 
+import com.github.ursteiner.todofx.constants.AvailableLanguages
 import com.github.ursteiner.todofx.constants.TranslationKeys
 import com.github.ursteiner.todofx.service.LanguageServiceImpl
 import org.junit.jupiter.api.Assertions.*
@@ -18,6 +19,29 @@ class LanguageServiceImplTest {
                 TranslationKeys.FIRST_SELECT_TASK_IN_TABLE
             )
         )
+    }
+
+    @Test
+    fun testSpanishTranslations() {
+        try {
+            testCandidate.setLanguage(AvailableLanguages.fromAbbreviation("es"))
+            assertEquals("Tareas", testCandidate.getTranslationForKey(TranslationKeys.TASKS))
+            assertEquals("Categorías", testCandidate.getTranslationForKey(TranslationKeys.CATEGORIES))
+            assertEquals(TranslationKeys.entries.size, testCandidate.getAmountOfTranslations())
+            TranslationKeys.entries.forEach { key ->
+                val text = testCandidate.getTranslationForKey(key)
+                assertTrue(text.isNotBlank() && text != key.name, key.name)
+            }
+        } finally {
+            testCandidate.setLanguage(AvailableLanguages.ENGLISH)
+        }
+    }
+
+    @Test
+    fun testLanguageLookup() {
+        assertEquals(AvailableLanguages.GERMAN, AvailableLanguages.fromAbbreviation("de"))
+        assertEquals(AvailableLanguages.ENGLISH, AvailableLanguages.fromAbbreviation("en"))
+        assertEquals(AvailableLanguages.ENGLISH, AvailableLanguages.fromAbbreviation("unknown"))
     }
 
     @Test

@@ -69,14 +69,9 @@ class SettingsTabController : CommonController() {
     }
 
     fun initLanguageComboBox() {
-        selectLanguageComboBox.items.setAll(
-            AvailableLanguages.GERMAN.abbreviation,
-            AvailableLanguages.ENGLISH.abbreviation
-        )
-        when (settingsViewModel.getSetting(AppSettings.LANGUAGE) ?: System.getProperty("user.language")) {
-            AvailableLanguages.GERMAN.abbreviation -> selectLanguageComboBox.selectionModel.select(0)
-            AvailableLanguages.ENGLISH.abbreviation -> selectLanguageComboBox.selectionModel.select(1)
-        }
+        val code = settingsViewModel.getLanguageCode()
+        selectLanguageComboBox.items.setAll(AvailableLanguages.entries.map { it.abbreviation }.sorted())
+        selectLanguageComboBox.selectionModel.select(AvailableLanguages.fromAbbreviation(code).abbreviation)
     }
 
     @FXML
@@ -153,12 +148,8 @@ class SettingsTabController : CommonController() {
 
     @FXML
     fun onLanguageSelectedComboBox() {
-        val selectedLanguage = selectLanguageComboBox.selectionModel.selectedItem
-
-        when (selectedLanguage) {
-            AvailableLanguages.GERMAN.abbreviation -> setLanguage(AvailableLanguages.GERMAN)
-            AvailableLanguages.ENGLISH.abbreviation -> setLanguage(AvailableLanguages.ENGLISH)
-        }
+        val selectedLanguage = selectLanguageComboBox.selectionModel.selectedItem ?: return
+        setLanguage(AvailableLanguages.fromAbbreviation(selectedLanguage))
         settingsViewModel.updateSetting(AppSettings.LANGUAGE, selectedLanguage)
         initTranslations()
         //Change the language of the parent controller taking care of the tab names
