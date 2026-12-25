@@ -54,6 +54,13 @@ class SettingsViewModelTest {
     }
 
     @Test
+    fun shouldPreferSavedLanguageToSystemLanguage() {
+        assertEquals(System.getProperty("user.language"), viewModel.getLanguageCode())
+        viewModel.settings.add(Setting(AppSettings.LANGUAGE.key, "es"))
+        assertEquals("es", viewModel.getLanguageCode())
+    }
+
+    @Test
     fun shouldReturnNull_when_settingNotPresent() {
         val result = viewModel.getSetting(AppSettings.LANGUAGE)
         assertNull(result)
